@@ -5,7 +5,7 @@ import pandas as pd
 
 COLS = ['UNITID', 'INSTNM', 'STABBR', 'CONTROL', 'PREDDEG', 'ADM_RATE',
         'PCTPELL', 'NPT4_PUB', 'NPT4_PRIV', 'C150_4', 'MD_FAMINC', 'UGDS',
-        'UGDS_WHITE', 'UGDS_BLACK', 'UGDS_HISP', 'UGDS_ASIAN']
+        'UGDS_WHITE', 'UGDS_BLACK', 'UGDS_HISP', 'UGDS_ASIAN', 'UGDS_AIAN']
 
 TYPE_LABELS = {1: 'Public', 2: 'Private nonprofit', 3: 'Private for-profit'}
 SEL_LABELS = ['<25%', '25-50%', '50-75%', '>75%']
