@@ -99,6 +99,33 @@ def test_plot_by_group_saves_file():
         eda.OUT_DIR = old_dir
 
 
+def test_share_comparison_weights_by_enrollment():
+    df = pd.DataFrame({'UGDS': [100, 300],
+                       'UGDS_WHITE': [1.0, 0.0],
+                       'UGDS_BLACK': [0.0, 1.0],
+                       'UGDS_HISP': [0.0, 0.0],
+                       'UGDS_ASIAN': [0.0, 0.0],
+                       'UGDS_AIAN': [0.0, 0.0]})
+    out = rq3.share_comparison(df)
+    assert out.loc['White', 'avg_school'] == 0.5
+    assert out.loc['White', 'all_students'] == 0.25
+    assert out.loc['Black', 'avg_school'] == 0.5
+    assert out.loc['Black', 'all_students'] == 0.75
+    assert list(out.columns) == ['avg_school', 'all_students']
+
+
+def test_share_comparison_ignores_zero_enrollment():
+    df = pd.DataFrame({'UGDS': [0, 200],
+                       'UGDS_WHITE': [0.0, 0.4],
+                       'UGDS_BLACK': [0.0, 0.6],
+                       'UGDS_HISP': [0.0, 0.0],
+                       'UGDS_ASIAN': [0.0, 0.0],
+                       'UGDS_AIAN': [0.0, 0.0]})
+    out = rq3.share_comparison(df)
+    assert out.loc['White', 'avg_school'] == 0.4
+    assert out.loc['White', 'all_students'] == 0.4
+
+
 def main():
     tests = [v for k, v in globals().items() if k.startswith('test_')]
     for t in tests:

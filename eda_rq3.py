@@ -7,6 +7,7 @@ import os
 import sys
 
 import matplotlib.pyplot as plt
+import pandas as pd
 import seaborn as sns
 from matplotlib.ticker import PercentFormatter
 
@@ -43,6 +44,20 @@ def mean_share_by(df, group, order):
     """
     means = df.groupby(group)[list(RACE_COLS)].mean()
     return means.reindex(order).rename(columns=RACE_COLS).round(3)
+
+
+def share_comparison(df):
+    """
+    Compares the average school's race shares to the overall mix of
+    all students, where each school counts by its enrollment (UGDS).
+    Schools with no undergraduate enrollment are left out of both.
+    """
+    d = df[df['UGDS'] > 0]
+    cols = list(RACE_COLS)
+    weighted = d[cols].mul(d['UGDS'], axis=0).sum() / d['UGDS'].sum()
+    out = pd.DataFrame({'avg_school': d[cols].mean(),
+                        'all_students': weighted})
+    return out.rename(index=RACE_COLS).round(3)
 
 
 def to_long(df):
@@ -93,6 +108,8 @@ def main():
     print(mean_share_by(clean, 'selectivity', SEL_ORDER))
     print('\nMean share by type:')
     print(mean_share_by(clean, 'type', TYPE_ORDER))
+    print('\nAverage school vs all students (enrollment-weighted):')
+    print(share_comparison(clean))
     long = to_long(clean)
     plot_by_group(long, 'selectivity', SEL_ORDER,
                   'Enrollment share by race/ethnicity and selectivity',
