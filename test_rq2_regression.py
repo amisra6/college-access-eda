@@ -8,7 +8,8 @@ import rq2_regression as rg
 
 
 def make_data(n=2000):
-    """Fake schools where completion follows a known formula."""
+    """This makes a simulation sample of universities where completion
+    rate follows an established formula."""
     rng = np.random.RandomState(0)
     df = pd.DataFrame({
         'net_price': rng.uniform(5000, 40000, n),
