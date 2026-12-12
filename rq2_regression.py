@@ -27,9 +27,9 @@ LABELS = {'net_price_10k': 'Net price (per $10,000)',
 
 
 def prepare(df):
-    """Keeps rows with every model variable, adds net price in $10,000
-    units, and adds 0/1 columns for institution type (public schools are
-    the comparison group)."""
+    """This keeps the rows with every model's variables, then adds net price in
+    $10,000 units, and 0/1 columns for institution type, since public schools are
+    the comparison group."""
     d = df.copy()
     d['net_price_10k'] = d['net_price'] / 10000
     d['private_nonprofit'] = (d['type'] == 'Private nonprofit').astype(int)
@@ -39,13 +39,13 @@ def prepare(df):
 
 
 def fit_model(d, formula=FORMULA):
-    """Fits OLS with heteroskedasticity-robust (HC3) standard errors
-    because the Breusch-Pagan test showed unequal residual variance."""
+    """Fits the regression model using robust standard errors, because the 
+    prediction errors from Breusch-Pagan test weren't evenly distributed."""
     return smf.ols(formula, data=d).fit(cov_type='HC3')
 
 
 def report(model):
-    """Prints the model summary and the values used to interpret it."""
+    """Prints a summary of the model and its interpretation values."""
     print(model.summary())
     print('\n95% confidence intervals:')
     print(model.conf_int().round(4))
@@ -54,7 +54,7 @@ def report(model):
 
 
 def compare_models(d):
-    """R-squared and net price slope as predictors are added."""
+    """Adds r-squared measures and net price slope as predictor values."""
     steps = ['C150_4 ~ net_price_10k',
              'C150_4 ~ net_price_10k + PCTPELL',
              'C150_4 ~ net_price_10k + PCTPELL + ADM_RATE', FORMULA]
@@ -69,8 +69,8 @@ def compare_models(d):
 
 
 def check_assumptions(model):
-    """Prints Breusch-Pagan (equal variance of residuals) and
-    Shapiro-Wilk (normality, on a sample of 500 residuals)."""
+    """Prints a Breusch-Pagan, equal variance of residuals, and
+    Shapiro-Wilk, for normality, on a sample size of 500 residuals."""
     bp = sm.stats.het_breuschpagan(model.resid, model.model.exog)
     print('\nBreusch-Pagan p-value:', bp[1])
     resid = model.resid.sample(min(len(model.resid), 500), random_state=0)
@@ -84,7 +84,7 @@ def save(name):
 
 
 def plot_coefs(model):
-    """Each coefficient with its 95% confidence interval."""
+    """This plots every coefficient with a 95% confidence interval."""
     ci = model.conf_int().drop('Intercept')
     coef = model.params.drop('Intercept')
     names = [LABELS[i] for i in coef.index]
@@ -101,8 +101,8 @@ def plot_coefs(model):
 
 
 def plot_residuals(model):
-    """Residuals vs fitted values (equal variance) and a Q-Q plot of
-    residuals (normality)."""
+    """Plots residuals vs fitted values and a Q-Q plot of
+    just the residuals."""
     fig, ax = plt.subplots(1, 2, figsize=(10, 4))
     ax[0].scatter(model.fittedvalues, model.resid, alpha=0.3, s=12)
     ax[0].axhline(0, color='red')
