@@ -38,7 +38,7 @@ Run the regression tests for validity for RQ1:
 - `data_loader.py`: loads and cleans the Scorecard data
 - `eda.py`: exploratory data analysis, statistical checks and figures
 - `test_eda.py`: tests for the loading and analysis code
-- 'eda_nces.py': Cleans and exploratory data analysis, for the NCES table
-- 'test_nces.py': Test the clean and analysis code for NCES table
-- 'regression_rq1.py': Tests the results of rq1, bringing in data with Scorecard 
+- `eda_nces.py`: Cleans and exploratory data analysis, for the NCES table
+- `test_nces.py`: Test the clean and analysis code for NCES table
+- `regression_rq1.py`: Tests the results of rq1, bringing in data with Scorecard 
 - ***Team members add other code files once complete
