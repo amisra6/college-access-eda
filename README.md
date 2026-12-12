@@ -42,3 +42,42 @@ Run the regression tests for validity for RQ1:
 - `test_nces.py`: Test the clean and analysis code for NCES table
 - `regression_rq1.py`: Tests the results of rq1, bringing in data with Scorecard 
 - ***Team members add other code files once complete
+
+## How to Run
+
+Run every command from the project folder, with the Scorecard CSV in that same folder. Figures are saved to the figures/ folder, which is created automatically.
+
+Run the Scorecard EDA (RQ2 figures 1-5 and printed statistics):
+python eda.py Most-Recent-Cohorts-Institution-2.csv
+Run the NCES EDA (RQ1 tables and figures):
+python eda_nces.py
+Run the RQ1 regression and validity checks (completion rate vs. median family income):
+python regression_rq1.py Most-Recent-Cohorts-Institution-2.csv
+Run the RQ2 regression and validity checks (saves fig8_rq2_coefs.png and fig9_rq2_residuals.png):
+python rq2_regression.py Most-Recent-Cohorts-Institution-2.csv
+Run the RQ3 analysis (race and ethnicity enrollment by selectivity and school type). TODO: add the command, for example python <rq3_script>.py Most-Recent-Cohorts-Institution-2.csv.
+
+Run the tests:
+
+The tests use small hand-made data, so they do not need the Scorecard CSV, each prints "All N tests passed" when it succeeds.
+
+python test_eda.py
+python test_nces.py
+python test_rq2_regression.py
+python test_eda_rq3.py
+
+## Files
+
+- `data_loader.py`: loads and cleans the Scorecard data
+- `eda.py`: exploratory data analysis, statistical checks and figures
+- `test_eda.py`: tests for the Scorecard loading and EDA helper functions.
+- `eda_nces.py`: Cleans and exploratory data analysis, for the NCES table
+- `test_nces.py`: Test the clean and analysis code for NCES table
+- `regression_rq1.py`: Tests the results of rq1, bringing in data with Scorecard 
+- `rq2_regression.py`: RQ2 multiple regression and validity checks, with figures 8-9.
+- `test_rq2_regression.py`: tests for the RQ2 regression code using simulated data with known coefficients.
+TODO: add the RQ3 analysis script and test_eda_rq3.py with one-line descriptions.
+
+## Notes
+The regression scripts print their results to the terminal, so the numbers in the report can be checked against the output.
+Figures are numbered by file name, so their report numbers may differ.
