@@ -28,7 +28,10 @@ Run the EDA, which prints results and saves figures to `figures/`:
 Run the tests:
 
     python test_eda.py
-    python test_ncespy
+    python test_ncespy 
+
+Run the regression tests for validity for RQ1: 
+    python regression_rq1.py Most-Recent-Cohorts-Institution-2.csv
 
 ## Files
 - `data_loader.py`: loads and cleans the Scorecard data
@@ -36,4 +39,5 @@ Run the tests:
 - `test_eda.py`: tests for the loading and analysis code
 - 'eda_nces.py': Cleans and exploratory data analysis, for the NCES table
 - 'test_nces.py': Test the clean and analysis code for NCES table
+- 'regression_rq1.py': Tests the results of rq1, bringing in data with Scorecard 
 - ***Team members add other code files once complete
