@@ -1,6 +1,6 @@
 # Impact of Socioeconomic Background on Higher Education Access and Academic Success
 
-Authors: Anika Misra, Marco Capitan, Name 3
+Authors: Anika Misra, Marco Capitan, Sanjana Undamati
 
 ## Project Overview
 Higher education can open doors to academic and career goals, but students don't all have equal access to those opportunities. Factors like household income, socioeconomic background, and race or ethnicity can shape who enrolls in college and who succeeds once there. This project explores how those factors relate to college access and outcomes in the United States, with the goal of highlighting potential barriers and where more support may be needed.
